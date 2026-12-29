@@ -6,7 +6,7 @@ Status 200 Uploads publishes to 9 platforms: TikTok, Instagram, Facebook, YouTub
 
 - Endpoint: `https://mcp.status200uploads.com/mcp` (Streamable HTTP)
 - Sign-in: OAuth 2.0 gives access to all 17 tools. An API key gives access to 5 tools.
-- Plan: the hosted MCP server is included on paid plans, from $9/mo.
+- Plan: the hosted MCP server is included on paid plans, from $9/mo. Posting to X also needs the X add-on ($9/mo on any plan).
 
 ## What is in this kit
 
@@ -21,8 +21,6 @@ status-200-uploads/
 ```
 
 The skill and the MCP connection are two separate pieces. The MCP server gives the agent the tools. The skill teaches the agent how to use them safely: check connections, prepare media, validate, confirm with you, then publish or schedule.
-
-In the commands below, `https://github.com/iBoyDroid/status-200-uploads-skill` is the Git URL of this kit once it is published.
 
 ## Before you start
 
@@ -95,7 +93,7 @@ Cursor also reads skills from `.agents/skills/` and `~/.agents/skills/`.
 1. Add the MCP server and sign in:
 
 ```bash
-openclaw mcp add status200 --url https://mcp.status200uploads.com/mcp --transport streamable-http
+openclaw mcp add status200 --url https://mcp.status200uploads.com/mcp --transport streamable-http --auth oauth
 openclaw mcp login status200
 openclaw mcp doctor status200 --probe
 ```
@@ -117,7 +115,7 @@ Or write it into the OpenClaw config:
 }
 ```
 
-2. Install the skill. From Git, once the repository is published (replace `iBoyDroid/status-200-uploads-skill`):
+2. Install the skill from Git:
 
 ```bash
 openclaw skills install git:iBoyDroid/status-200-uploads-skill

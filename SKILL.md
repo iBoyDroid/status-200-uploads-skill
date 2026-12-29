@@ -19,7 +19,7 @@ TikTok, Instagram, Facebook, YouTube, X, LinkedIn, Pinterest, Threads, and Skool
 
 - Endpoint: `https://mcp.status200uploads.com/mcp`
 - Transport: Streamable HTTP.
-- Plan: the hosted MCP server is included on paid plans, from Beginner at $9/mo. On the Free plan, calls answer `plan_limit_reached`; the Free plan uses the dashboard or the REST API instead.
+- Plan: the hosted MCP server is included on paid plans, from Beginner at $9/mo. Posting to X also needs the X add-on ($9/mo on any plan). On the Free plan, calls answer `plan_limit_reached`; the Free plan uses the dashboard or the REST API instead.
 
 Two ways to authenticate:
 
@@ -61,7 +61,7 @@ Before anything else, check that the Status 200 Uploads tools are available. If 
 | `status200_schedule_post` | Puts one post in the queue for a future time, for one profile and one or more of its networks. Publishes nothing now. | `profile_id`, `scheduled_at` (ISO 8601 with a time zone, in the future), `text`, `media_ids`, `targets` (each with `platform` and optional `options`) |
 | `status200_update_scheduled_post` | Changes the caption, time, or YouTube or TikTok title and description of a post still waiting in the queue. | `scheduled_post_id`, `text`, `title`, `description`, `platform` (`youtube` or `tiktok`, only when the post goes to both), `scheduled_at` |
 | `status200_cancel_scheduled_post` | Takes a waiting post out of the queue so it is never published. | `scheduled_post_id` |
-| `status200_retry_post` | Sends a failed post again with the same caption and media. Counts against the allowance like the first attempt. | `post_id` |
+| `status200_retry_post` | Sends a failed post again with the same caption and media, on most networks (not on Threads or Pinterest; on X and LinkedIn only a large video). Counts against the allowance like the first attempt. | `post_id` |
 
 ### Status and performance
 
